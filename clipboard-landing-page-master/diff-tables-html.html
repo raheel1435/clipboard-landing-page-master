@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Diff Table - Clipboard Landing Page</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 5px;
+  font-size: 12px;
+}
+h1 {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 16px;
+}
+.table-container {
+  overflow-x: auto;
+  border: 1px solid #ccc;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 1000px; /* slightly narrower for better fit */
+  table-layout: fixed; /* ensures columns shrink equally */
+}
+th, td {
+ border: 1px solid #ccc;
+  padding: 5px; /* smaller padding */
+  vertical-align: top;
+  text-align: left;
+  word-wrap: break-word; /* wrap long lines */
+}
+th {
+  background-color: #f0f0f0;
+   font-size: 12px;
+}
+pre {
+   margin: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-size: 11px; /* smaller for code */
+}
+code {
+  display: block;
+}
+</style>
+</head>
+<body>
+
+<h1>HTML Diff Table - Clipboard Landing Page</h1>
+
+<div class="table-container">
+<table>
+  <thead>
+    <tr>
+      <th>Your Code</th>
+      <th>Corrected Code</th>
+      <th>Reason + Summary</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <!-- Header Section -->
+    <tr>
+      <td>
+<pre><code>&lt;header&gt;
+  &lt;div class="container"&gt;
+      &lt;img src="./images/logo.svg" alt="Clipboard logo"&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre>
+      </td>
+      <td>
+<pre><code>&lt;header&gt;
+  &lt;div class="container"&gt;
+      &lt;img src="./images/logo.svg" alt="Clipboard logo"&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre>
+      </td>
+      <td>Header structure correct; paths standardized for consistency. <br>Summary: Ensured alt attribute and correct path for accessibility and reliability.</td>
+    </tr>
+
+    <!-- Intro Section -->
+    <tr>
+      <td>
+<pre><code>&lt;section class="intro"&gt;
+  &lt;h1&gt;
+    A history of everything you copy
+  &lt;/h1&gt;
+  &lt;p&gt;
+    Clipboard allows you to track and organize everything you copy. Instantly access your clipboard on all your devices.
+  &lt;/p&gt;
+&lt;/section&gt;</code></pre>
+      </td>
+      <td>
+<pre><code>&lt;section class="intro"&gt;
+  &lt;h1&gt;A history of everything you copy&lt;/h1&gt;
+  &lt;p&gt;Clipboard allows you to track and organize everything you copy. Instantly access your clipboard on all your devices.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+      </td>
+      <td>Removed extra line breaks and indentation for cleaner, semantic HTML. <br>Summary: Improved readability and cleaner formatting.</td>
+    </tr>
+
+    <!-- Buttons Section -->
+    <tr>
+      <td>
+<pre><code>&lt;section class="btns"&gt;
+  &lt;a href="#" class="btn-ios"&gt;Download for iOS&lt;/a&gt;
+  &lt;a href="#" class="btn-mac"&gt;Download for Mac&lt;/a&gt;
+&lt;/section&gt;</code></pre>
+      </td>
+      <td>
+<pre><code>&lt;section class="btns"&gt;
+  &lt;a href="#" class="btn btn-ios"&gt;Download for iOS&lt;/a&gt;
+  &lt;a href="#" class="btn btn-mac"&gt;Download for Mac&lt;/a&gt;
+&lt;/section&gt;</code></pre>
+      </td>
+      <td>Added common .btn class for consistent styling. <br>Summary: Improved CSS reusability and visual consistency.</td>
+    </tr>
+
+    <!-- Keep Track Section -->
+    <tr>
+      <td>
+<pre><code>&lt;section class="keep"&gt;
+  &lt;h1&gt;Keep track of your snippets&lt;/h1&gt;
+  &lt;p&gt;
+    Clipboard instantly stores any item you copy in the cloud...
+  &lt;/p&gt;
+&lt;/section&gt;</code></pre>
+      </td>
+      <td>
+<pre><code>&lt;section class="keep"&gt;
+  &lt;h2&gt;Keep track of your snippets&lt;/h2&gt;
+  &lt;p&gt;Clipboard instantly stores any item you copy in the cloud...&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+      </td>
+      <td>Changed h1 → h2 for proper heading hierarchy; removed extra line breaks. <br>Summary: Corrected semantic structure for accessibility and SEO; improved formatting.</td>
+    </tr>
+
+    <!-- Mac Image + Features Section -->
+    <tr>
+      <td>
+<pre><code>&lt;section class="mac"&gt;
+  &lt;main&gt;
+    &lt;img src="../clipboard-landing-page-master/images/image-computer.png" alt="desktop image"&gt;
+  &lt;/main&gt;
+&lt;/section&gt;
+
+&lt;div class="features"&gt;
+  &lt;aside&gt;
+    &lt;section&gt;
+      &lt;h3&gt;quick Search&lt;/h3&gt;
+      &lt;p&gt;Easily search your snippets...&lt;/p&gt;
+    &lt;/section&gt;
+    ...</code></pre>
+      </td>
+      <td>
+<pre><code>&lt;section class="features-wrap"&gt;
+  &lt;div class="mac-img"&gt;
+    &lt;img src="./images/image-computer.png" alt="desktop image"&gt;
+  &lt;/div&gt;
+  &lt;div class="features"&gt;
+    &lt;div&gt;
+      &lt;h3&gt;Quick Search&lt;/h3&gt;
+      &lt;p&gt;Easily search your snippets...&lt;/p&gt;
+    &lt;/div&gt;
+    ...</code></pre>
+      </td>
+      <td>Wrapped image + features in flex container, removed unnecessary aside; capitalized headings. <br>Summary: Enables responsive side-by-side layout and improves semantic clarity.</td>
+    </tr>
+
+    <!-- Access Section -->
+    <tr>
+      <td>
+<pre><code>&lt;section class="access"&gt;
+  &lt;h2&gt;Access clipboard anywhere&lt;/h2&gt;
+  &lt;p&gt;Whether you’re on the go...&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+      </td>
+      <td>
+<pre><code>&lt;section class="access"&gt;
+  &lt;h2&gt;Access clipboard anywhere&lt;/h2&gt;
+  &lt;p&gt;Whether you’re on the go...&lt;/p&gt;
+  &lt;img src="./images/image-devices.png" alt="Devices"&gt;
+&lt;/section&gt;</code></pre>
+      </td>
+      <td>Moved devices image inside access section for semantic grouping; simplified path. <br>Summary: Improved structure and path consistency.</td>
+    </tr>
+
+    <!-- Supercharge Section -->
+    <tr>
+      <td>
+<pre><code>&lt;section class="supercharge"&gt;
+  &lt;h2&gt;Supercharge your workflow&lt;/h2&gt;
+  &lt;p&gt;We’ve got the tools to boost your productivity.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+      </td>
+      <td>
+<pre><code>&lt;section class="supercharge"&gt;
+  &lt;h2&gt;Supercharge your workflow&lt;/h2&gt;
+  &lt;p&gt;We’ve got the tools to boost your productivity.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+      </td>
+      <td>Section structure correct. <br>Summary: No changes needed.</td>
+    </tr>
+
+    <!-- Tools Section -->
+    <tr>
+      <td>
+<pre><code>&lt;div class="cps"&gt;
+  &lt;section&gt;
+    &lt;img src="..."&gt;
+    &lt;h3&gt;Create blacklists&lt;/h3&gt;
+    &lt;p&gt;...&lt;/p&gt;
+  &lt;/section&gt;
+  ...</code></pre>
+      </td>
+      <td>
+<pre><code>&lt;section class="tools"&gt;
+  &lt;div&gt;
+    &lt;img src="..."&gt;
+    &lt;h3&gt;Create blacklists&lt;/h3&gt;
+    &lt;p&gt;...&lt;/p&gt;
+  &lt;/div&gt;
+  ...</code></pre>
+      </td>
+      <td>Renamed .cps → .tools, removed unnecessary section nesting. <br>Summary: Cleaner structure, easier to style with flex.</td>
+    </tr>
+
+    <!-- Brands Section -->
+    <tr>
+      <td>
+<pre><code>&lt;section&gt;
+  &lt;div class="brands"&gt;
+    &lt;img src="..."&gt; ...
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+      </td>
+      <td>
+<pre><code>&lt;section class="brands"&gt;
+  &lt;img src="..."&gt; ...
+&lt;/section&gt;</code></pre>
+      </td>
+      <td>Removed unnecessary div, applied flex directly on section. <br>Summary: Simplified HTML and improved layout.</td>
+    </tr>
+
+    <!-- Clipboard CTA Section -->
+    <tr>
+      <td>
+<pre><code>&lt;section class="clipboard"&gt;
+  &lt;h2&gt;Clipboard for iOS and Mac OS&lt;/h2&gt;
+  &lt;p&gt;Available for free...&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section class="btns"&gt;
+  &lt;div class="btns-2"&gt;
+    &lt;a href="#" class="btn-ios"&gt;Download for iOS&lt;/a&gt;
+    &lt;a href="#" class="btn-mac"&gt;Download for Mac&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+      </td>
+      <td>
+<pre><code>&lt;section class="clipboard"&gt;
+  &lt;h2&gt;Clipboard for iOS and Mac OS&lt;/h2&gt;
+  &lt;p&gt;Available for free...&lt;/p&gt;
+  &lt;a href="#" class="btn btn-ios"&gt;Download for iOS&lt;/a&gt;
+  &lt;a href="#" class="btn btn-mac"&gt;Download for Mac&lt;/a&gt;
+&lt;/section&gt;</code></pre>
+      </td>
+      <td>Removed unnecessary wrapper .btns-2; added common .btn class. <br>Summary: Simplified HTML and standardized button styles.</td>
+    </tr>
+
+    <!-- Footer Section -->
+    <tr>
+      <td>
+<pre><code>&lt;footer&gt;
+  &lt;div class="fl"&gt;
+    &lt;img src="../clipboard-landing-page-master/images/logo.svg"&gt;
+  &lt;/div&gt;
+  &lt;nav&gt;
+    &lt;ul&gt;...&lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;nav class="socials"&gt;
+    &lt;a href="#"&gt;&lt;img src="..."&gt;&lt;/a&gt; ...
+  &lt;/nav&gt;
+&lt;/footer&gt;</code></pre>
+      </td>
+      <td>
+<pre><code>&lt;footer&gt;
+  &lt;div class="fl"&gt;
+    &lt;img src="./images/logo.svg" alt="Clipboard Logo"&gt;
+  &lt;/div&gt;
+  &lt;nav&gt;
+    &lt;ul&gt;...&lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;nav class="socials"&gt;
+    &lt;a href="#" aria-label="Facebook"&gt;&lt;img src="..." alt="Facebook"&gt;&lt;/a&gt; ...
+  &lt;/nav&gt;
+&lt;/footer&gt;</code></pre>
+      </td>
+      <td>Paths corrected, added alt and aria-label attributes. <br>Summary: Accessibility and path consistency improved.</td>
+    </tr>
+
+  </tbody>
+</table>
+</div>
+
+</body>
+</html>

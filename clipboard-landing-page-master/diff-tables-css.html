@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Diff Table - Clipboard Landing Page</title>
+<style>
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px; /* smaller font to fit A4 */
+}
+.table-container {
+  overflow-x: auto;
+  border: 1px solid #ccc;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 1000px; /* slightly narrower for better fit */
+  table-layout: fixed; /* ensures columns shrink equally */
+}
+th, td {
+ border: 1px solid #ccc;
+  padding: 0px; /* smaller padding */
+  vertical-align: top;
+  text-align: left;
+  word-wrap: break-word; /* wrap long lines */
+}
+th {
+  background-color: #f0f0f0;
+   font-size: 12px;
+}
+pre {
+   margin: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-size: 12px; /* smaller for code */
+}
+code {
+  display: block;
+}
+</style>
+
+<table border="1" style="border-collapse: collapse; width: 100%;">
+<thead>
+<tr>
+<th>Desktop.css</th>
+<th>Mobile.css</th>
+<th>Corrected CSS</th>
+<th>Reason / Explanation + Summary</th>
+</tr>
+</thead>
+<tbody>
+
+<!-- Body / Root -->
+<tr>
+<td>
+<pre>
+:root {
+    --primary-color: hsl(171, 66%, 44%);
+    --primary-color-light: hsl(233, 100%, 69%);
+    --natural-color: hsl(210, 10%, 33%);
+    --natural-color: hsl(201, 11%, 66%);
+}
+body {
+    font-family:bai jamjuree, sans-serif;
+    margin: 0;
+    padding-bottom: 10rem;
+    font-weight: 400;
+    box-sizing: border-box;
+    background-color: hsl(0, 0%, 98%);
+}
+</pre>
+</td>
+<td>
+<pre>
+:root {
+    --primary-color: hsl(171, 66%, 44%);
+    --primary-color-light: hsl(233, 100%, 69%);
+    --natural-color: hsl(210, 10%, 33%);
+    --natural-color: hsl(201, 11%, 66%);
+}
+body {
+    font-family: 'Bai Jamjuree', sans-serif;
+    margin: 0;
+    padding-bottom: 5rem;
+    font-weight: 400;
+    background-color: hsl(0, 0%, 98%);
+}
+</pre>
+</td>
+<td>
+<pre>
+:root {
+    --cyan: hsl(171, 66%, 44%);
+    --blue: hsl(233, 100%, 69%);
+    --dark: hsl(229, 31%, 21%);
+    --gray: hsl(229, 6%, 66%);
+}
+body {
+    font-family: 'Bai Jamjuree', sans-serif;
+    margin: 0;
+    padding: 0;
+    font-weight: 400;
+    box-sizing: border-box;
+    background-color: hsl(0, 0%, 98%);
+}
+</pre>
+</td>
+<td>
+Unified variable naming, removed duplicate `--natural-color`, standardized font family quotes, cleaned padding.  
+Summary: Ensures consistent colors, fonts, and resets across all screens.
+</td>
+</tr>
+
+<!-- Container -->
+<tr>
+<td>
+<pre>
+.container {
+    width: 100%;
+    margin: auto;
+    padding-top: 10%;
+    display: flex;
+    justify-content: center;
+}
+</pre>
+</td>
+<td>
+<pre>
+.container {
+    width: 90%;
+    margin: auto;
+    padding-top: 3rem;
+    display: flex;
+    justify-content: center;
+}
+</pre>
+</td>
+<td>
+<pre>
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 10%) 1rem;
+    display: flex;
+    justify-content: center;
+}
+</pre>
+</td>
+<td>
+Added `max-width` and `clamp()` for responsive padding.  
+Summary: Container scales on mobile/desktop and centers content.
+</td>
+</tr>
+
+<!-- Intro Section -->
+<tr>
+<td>
+<pre>
+.intro {
+    text-align: center;
+    padding: 70px;
+}
+</pre>
+</td>
+<td>
+<pre>
+.intro {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+</pre>
+</td>
+<td>
+<pre>
+.intro {
+    text-align: center;
+    padding: clamp(3rem, 5vw, 7rem) 1rem;
+}
+</pre>
+</td>
+<td>
+Adjusted padding with `clamp()` for responsive scaling.  
+Summary: Intro looks balanced on all devices.
+</td>
+</tr>
+
+<!-- Headings -->
+<tr>
+<td>
+<pre>
+h1, h2 {
+    font-weight: 600;
+    color: hsl(229, 31%, 21%);
+    text-align: center;
+    line-height: 2rem;
+    margin: 0;
+    font-size: 2rem;
+}
+h3 {
+    font-weight: 600;
+    color: hsl(229, 31%, 21%);
+}
+</pre>
+</td>
+<td>
+<pre>
+h1, h2 {
+    font-weight: 600;
+    color: hsl(229, 31%, 21%);
+    text-align: center;
+    line-height: 1.8rem;
+    font-size: 1.5rem;
+}
+h3 { font-size: 1rem; }
+</pre>
+</td>
+<td>
+<pre>
+h1, h2 {
+    font-weight: 600;
+    color: var(--dark);
+    text-align: center;
+    line-height: 2rem;
+    margin: 0 0 1rem 0;
+    font-size: clamp(1.5rem, 2vw, 2rem);
+}
+h3 {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+</pre>
+</td>
+<td>
+Responsive font sizes using `clamp()`, unified color variable.  
+Summary: Headings readable and consistent on all screens.
+</td>
+</tr>
+
+<!-- Paragraphs -->
+<tr>
+<td>
+<pre>
+p {
+    font-weight: 400,600;
+    color: hsl(229, 31%, 21%);
+    text-align: center;
+    line-height: 0.5rem;
+    font-size: 1rem;
+    margin-top: 5rem;
+}
+</pre>
+</td>
+<td>
+<pre>
+p {
+    font-weight: 400;
+    font-size: 0.9rem;
+    line-height: 1.4rem;
+    margin-top: 1rem;
+}
+</pre>
+</td>
+<td>
+<pre>
+p {
+    font-weight: 400;
+    color: var(--gray);
+    text-align: center;
+    line-height: 1.5rem;
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+    margin-top: 1.5rem;
+}
+</pre>
+</td>
+<td>
+Fixed font-weight, line-height, and responsive font-size with `clamp()`.  
+Summary: Paragraphs readable on mobile and desktop without excessive spacing.
+</td>
+</tr>
+
+<!-- Buttons -->
+<tr>
+<td>
+<pre>
+.btn-ios {
+    display: inline-block;
+    background: hsl(171, 66%, 44%);
+    padding: 0.75rem 2rem;
+    border-radius: 999px;
+    color: white;
+    font-weight: 200;
+    font-size: smaller;
+    margin: 1rem;
+}
+.btn-mac {
+    display: inline-block;
+    background: hsl(233, 100%, 69%);
+    padding: 0.75rem 2rem;
+    border-radius: 999px;
+    color: white;
+    font-weight: 200;
+    font-size: smaller;
+    margin: 1rem;
+}
+</pre>
+</td>
+<td>
+<pre>
+.btn-ios, .btn-mac {
+    display: block;
+    width: 80%;
+    margin: 1rem auto;
+}
+</pre>
+</td>
+<td>
+<pre>
+.btn, .btn-ios, .btn-mac {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    border-radius: 999px;
+    color: white;
+    font-weight: 500;
+    font-size: clamp(0.7rem, 1vw, 0.9rem);
+    margin: 1rem;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+.btn-ios { background-color: var(--cyan); }
+.btn-mac { background-color: var(--blue); }
+</pre>
+</td>
+<td>
+Unified button styling, responsive font-size, consistent colors, added `.btn` class for reuse.  
+Summary: Buttons scalable and visually consistent across all devices.
+</td>
+</tr>
+
+<!-- Mac Image -->
+<tr>
+<td>
+<pre>
+.mac img { width: 100%; margin-left: 0%; }
+</pre>
+</td>
+<td>
+<pre>
+.mac img { width: 100%; margin: auto; display: block; }
+</pre>
+</td>
+<td>
+<pre>
+.mac img {
+    width: 100%;
+    max-width: 600px;
+    display: block;
+    margin: 0 auto;
+}
+</pre>
+</td>
+<td>
+Set max-width and centered image for responsive layout.  
+Summary: Mac image scales properly across screen sizes.
+</td>
+</tr>
+
+<!-- Access Section -->
+<tr>
+<td>
+<pre>
+.access { text-align: center; padding-top: 20rem; }
+</pre>
+</td>
+<td>
+<pre>
+.access { padding-top: 6rem; text-align: center; }
+</pre>
+</td>
+<td>
+<pre>
+.access { text-align: center; padding-top: clamp(6rem, 15vw, 20rem); }
+</pre>
+</td>
+<td>
+Responsive padding using clamp() for access section.  
+Summary: Section scales correctly on desktop and mobile.
+</td>
+</tr>
+
+<!-- Devices -->
+<tr>
+<td>
+<pre>
+.devices { padding-top: 7rem; margin-left: 20%; position: relative; }
+</pre>
+</td>
+<td>
+<pre>
+.devices { padding-top: 4rem; margin: 0 auto; }
+</pre>
+</td>
+<td>
+<pre>
+.devices {
+    padding-top: 7rem;
+    margin: 0 auto;
+    text-align: center;
+    max-width: 100%;
+}
+</pre>
+</td>
+<td>
+Centered devices image and removed fixed left margin.  
+Summary: Devices section responsive and visually aligned.
+</td>
+</tr>
+
+<!-- Tools / CPS -->
+<tr>
+<td>
+<pre>
+.cps { display: flex; justify-content: space-around; padding-top: 3rem; }
+.cps img { width: 7%; margin-left: 30%; }
+</pre>
+</td>
+<td>
+<pre>
+.cps { display: block; padding-top: 2rem; text-align: center; }
+.cps img { width: 50px; margin: 0 auto; display: block; }
+</pre>
+</td>
+<td>
+<pre>
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    padding-top: 3rem;
+}
+.tools img {
+    width: clamp(40px, 7%, 80px);
+    display: block;
+    margin: 0 auto;
+}
+</pre>
+</td>
+<td>
+Responsive icon sizing and centered alignment; renamed class `.tools`.  
+Summary: Flex layout and icons scale properly on all screens.
+</td>
+</tr>
+
+<!-- Brands -->
+<tr>
+<td>
+<pre>
+.brands { display: flex; justify-content: space-around; margin-top: 7rem; }
+</pre>
+</td>
+<td>
+<pre>
+.brands { display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; margin-top: 4rem; }
+</pre>
+</td>
+<td>
+<pre>
+.brands {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 7rem;
+}
+</pre>
+</td>
+<td>
+Flex wrap ensures logos do not overflow; spacing consistent.  
+Summary: Responsive logo layout for desktop and mobile.
+</td>
+</tr>
+
+<!-- Footer / Socials -->
+<tr>
+<td>
+<pre>
+.socials img { max-width: 40px; margin-right: 3%; }
+</pre>
+</td>
+<td>
+<pre>
+.socials img { width: 30px; margin: 0 1rem; }
+</pre>
+<td>
+<pre>
+footer .socials img {
+    max-width: 40px;
+    margin: 0 1rem;
+    display: inline-block;
+}
+</pre>
+</td>
+<td>
+Aligned social icons and maintained spacing; responsive adjustments for mobile.  
+Summary: Footer icons consistently positioned and scaled.
+</td>
+</tr>
+
+</tbody>
+</table>
+
